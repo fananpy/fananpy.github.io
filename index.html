@@ -182,12 +182,16 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* HERO */
+    /* HERO CON FOTO DE FONDO Y DEGRADADO NEGRO */
     .hero {
       position: relative;
       padding: 6rem 1.5rem 5rem;
-      background: radial-gradient(circle at 75% 25%, rgba(230, 0, 18, 0.22), transparent 55%),
-                  linear-gradient(180deg, #0f0f14 0%, var(--bg-dark) 100%);
+      background-image: 
+        radial-gradient(circle at 75% 25%, rgba(230, 0, 18, 0.25), transparent 55%),
+        linear-gradient(180deg, rgba(10, 10, 12, 0.86) 0%, rgba(10, 10, 12, 0.72) 50%, var(--bg-dark) 100%),
+        url('hero-bg.jpg');
+      background-size: cover;
+      background-position: center 35%;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -202,7 +206,7 @@
 
     .badge {
       display: inline-block;
-      background: rgba(230, 0, 18, 0.16);
+      background: rgba(230, 0, 18, 0.22);
       border-left: 3px solid var(--red-primary);
       color: #ff4d5a;
       padding: 0.35rem 0.85rem;
@@ -217,6 +221,7 @@
       font-size: clamp(2.6rem, 5vw, 4.2rem);
       line-height: 1.05;
       margin-bottom: 1.2rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
     }
 
     .hero h1 span {
@@ -228,6 +233,7 @@
       font-size: 1.1rem;
       max-width: 600px;
       margin-bottom: 2rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
     .hero-buttons {
@@ -237,7 +243,8 @@
     }
 
     .hero-stats {
-      background: var(--bg-card);
+      background: rgba(20, 20, 24, 0.88);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-subtle);
       border-top: 3px solid var(--red-primary);
       padding: 2rem;
@@ -257,6 +264,7 @@
       color: var(--gray-muted);
       margin-top: 0.35rem;
       margin-bottom: 0;
+      text-shadow: none;
     }
 
     /* SECTIONS GENERAL */
