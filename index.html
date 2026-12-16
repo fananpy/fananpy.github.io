@@ -59,23 +59,27 @@
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.75rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--white);
       display: flex;
       align-items: center;
-      gap: 0.4rem;
     }
 
-    .logo span {
-      color: var(--red-primary);
+    .logo img {
+      height: 46px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.03);
     }
 
     .nav-links {
@@ -509,6 +513,9 @@
       .nav-links {
         display: none;
       }
+      .logo img {
+        height: 38px;
+      }
     }
   </style>
 </head>
@@ -517,7 +524,9 @@
   <!-- NAVEGACIÓN -->
   <header>
     <div class="nav-container">
-      <a href="#" class="logo brand-font">FANAN<span>PY</span></a>
+      <a href="#" class="logo">
+        <img src="fananpy-logo.png" alt="FANANPY Producciones">
+      </a>
       <ul class="nav-links">
         <li><a href="#eventos">Próximos Eventos</a></li>
         <li><a href="#noticias">Noticias</a></li>
@@ -718,8 +727,10 @@
   <footer id="contacto">
     <div class="footer-content">
       <div>
-        <a href="#" class="logo brand-font">FANAN<span>PY</span></a>
-        <p style="color: var(--gray-muted); max-width: 420px; margin-top: 0.6rem;">
+        <a href="#" class="logo">
+          <img src="fananpy-logo.png" alt="FANANPY Producciones" style="height: 40px;">
+        </a>
+        <p style="color: var(--gray-muted); max-width: 420px; margin-top: 0.75rem;">
           Fananpy Producciones — Asunción & San Lorenzo, Paraguay.<br>
           Contacto comercial, prensa y sponsors: <strong>produccion@fananpy.com</strong>
         </p>
