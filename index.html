@@ -138,6 +138,50 @@
       background: rgba(230, 0, 18, 0.12);
     }
 
+    /* CINTA TICKER / MARQUEE */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--red-primary);
+      color: var(--white);
+      padding: 0.65rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker-scroll 26s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .ticker-dot {
+      color: #0A0A0C;
+      font-weight: 900;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* HERO */
     .hero {
       position: relative;
@@ -508,6 +552,21 @@
           <p>Producción nacional de nivel internacional</p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- CINTA ZÓCALO ANIMADA -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-dot">✦</span> FLASH FERIA: EDICIÓN REYES • 2 Y 3 DE ENERO 2027</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON GAMING • COP EXPO ABRIL 2027</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON PARAGUAY 2027 • 16, 17 Y 18 DE JULIO</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> PRODUCCIÓN DE EVENTOS • CULTURA POP & ESPORTS</div>
+      <!-- Repetición para bucle infinito continuo -->
+      <div class="ticker-item"><span class="ticker-dot">✦</span> FLASH FERIA: EDICIÓN REYES • 2 Y 3 DE ENERO 2027</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON GAMING • COP EXPO ABRIL 2027</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON PARAGUAY 2027 • 16, 17 Y 18 DE JULIO</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> PRODUCCIÓN DE EVENTOS • CULTURA POP & ESPORTS</div>
     </div>
   </div>
 
