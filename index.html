@@ -10,14 +10,14 @@
   <style>
     :root {
       --bg-dark: #0A0A0C;
-      --bg-card: #141418;
+      --bg-card: rgba(20, 20, 24, 0.92);
       --bg-card-hover: #1C1C22;
       --red-primary: #E60012;
       --red-glow: rgba(230, 0, 18, 0.45);
       --white: #FFFFFF;
       --gray-text: #D1D5DB;
       --gray-muted: #9CA3AF;
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -51,7 +51,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(10, 10, 12, 0.92);
+      background: rgba(10, 10, 12, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -153,6 +153,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.25);
       white-space: nowrap;
       position: relative;
+      z-index: 10;
     }
 
     .ticker-track {
@@ -271,11 +272,29 @@
       text-shadow: none;
     }
 
+    /* CONTENEDOR CON EFECTO PARALLAX ESTILO CÓMIC */
+    .parallax-wrapper {
+      position: relative;
+      background-color: #0b0b0e;
+      /* Textura estilo cómic (halftone + paneles en rojo/negro) con efecto parallax */
+      /* Si querés usar una imagen tuya (ej. comic-bg.jpg), reemplazá la línea url(...) */
+      background-image:
+        linear-gradient(180deg, rgba(10, 10, 12, 0.90) 0%, rgba(10, 10, 12, 0.82) 50%, rgba(10, 10, 12, 0.94) 100%),
+        radial-gradient(rgba(230, 0, 18, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1.2px, transparent 1.2px),
+        repeating-linear-gradient(-25deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 28px);
+      background-size: 100% 100%, 24px 24px, 16px 16px, 100% 100%;
+      background-position: center, 0 0, 8px 8px, center;
+      background-attachment: fixed;
+    }
+
     /* SECTIONS GENERAL */
     section {
       max-width: 1200px;
       margin: 0 auto;
       padding: 4.5rem 1.5rem;
+      position: relative;
+      z-index: 2;
     }
 
     .section-header {
@@ -316,6 +335,7 @@
 
     .card {
       background: var(--bg-card);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border-subtle);
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
       overflow: hidden;
@@ -326,7 +346,7 @@
     .card:hover {
       transform: translateY(-5px);
       border-color: var(--red-primary);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
     }
 
     .card-banner {
@@ -399,6 +419,7 @@
 
     .division-box {
       background: var(--bg-card);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border-subtle);
       padding: 1.75rem;
       border-left: 3px solid var(--red-primary);
@@ -466,12 +487,101 @@
       font-size: 0.95rem;
     }
 
+    /* FORMULARIO DE CONTACTO */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--red-primary);
+      padding: 2.5rem;
+    }
+
+    .contact-info h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-info p {
+      color: var(--gray-text);
+      margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+    }
+
+    .contact-detail {
+      margin-bottom: 1rem;
+      font-size: 0.94rem;
+      color: var(--gray-muted);
+    }
+
+    .contact-detail strong {
+      color: var(--white);
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray-text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #0d0d11;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      padding: 0.8rem 0.95rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 12px rgba(230, 0, 18, 0.25);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
     /* FOOTER */
     footer {
       background: #060608;
       border-top: 2px solid var(--red-primary);
       padding: 3.5rem 1.5rem 2rem;
-      margin-top: 2rem;
     }
 
     .footer-content {
@@ -514,7 +624,9 @@
     }
 
     @media (max-width: 820px) {
-      .hero-content {
+      .hero-content,
+      .contact-wrapper,
+      .form-row {
         grid-template-columns: 1fr;
       }
       .nav-links {
@@ -522,6 +634,9 @@
       }
       .logo img {
         height: 38px;
+      }
+      .parallax-wrapper {
+        background-attachment: scroll;
       }
     }
   </style>
@@ -541,7 +656,7 @@
         <li><a href="#galeria">Galería</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <a href="#eventos" class="btn-primary">Agenda 2027</a>
+      <a href="#contacto" class="btn-primary">Contacto</a>
     </div>
   </header>
 
@@ -594,168 +709,242 @@
     </div>
   </div>
 
-  <!-- PRÓXIMOS EVENTOS -->
-  <section id="eventos">
-    <div class="section-header">
-      <h2>Próximos Eventos</h2>
-      <span>Calendario Oficial FANANPY 2027</span>
-    </div>
+  <!-- TODO EL CONTENIDO INFERIOR CON FONDO PARALLAX ESTILO CÓMIC -->
+  <div class="parallax-wrapper">
 
-    <div class="grid-3">
-      <!-- Evento 1 -->
-      <article class="card">
-        <div class="card-banner">
-          <span class="card-tag">Entrada Libre</span>
-          <h3 class="brand-font" style="font-size: 1.7rem;">FLASH FERIA<br><span style="color:#E60012;">EDICIÓN REYES</span></h3>
+    <!-- PRÓXIMOS EVENTOS -->
+    <section id="eventos">
+      <div class="section-header">
+        <h2>Próximos Eventos</h2>
+        <span>Calendario Oficial FANANPY 2027</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- Evento 1 -->
+        <article class="card">
+          <div class="card-banner">
+            <span class="card-tag">Entrada Libre</span>
+            <h3 class="brand-font" style="font-size: 1.7rem;">FLASH FERIA<br><span style="color:#E60012;">EDICIÓN REYES</span></h3>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">2 y 3 de Enero 2027 • San Lorenzo Shopping</div>
+            <h3>Flash Feria: Edición Reyes</h3>
+            <p>Feria pop-up con tiendas coleccionables, emprendedores, cultura geek, cosplay y actividades especiales para celebrar Reyes en familia.</p>
+            <a href="#contacto" class="btn-outline">Reservar Stand / Info</a>
+          </div>
+        </article>
+
+        <!-- Evento 2 -->
+        <article class="card">
+          <div class="card-banner">
+            <span class="card-tag">Esports & Gaming</span>
+            <h3 class="brand-font" style="font-size: 1.7rem;">COMIC CON<br><span style="color:#E60012;">GAMING • COP EXPO</span></h3>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">7 al 10 de Abril 2027 • Comité Olímpico Paraguayo</div>
+            <h3>Comic Con Gaming en COP Expo</h3>
+            <p>Arena competitiva de videojuegos, torneos de Valorant, League of Legends, Mobile Legends, Clash Royale, Free Fire y zona free-play.</p>
+            <a href="#contacto" class="btn-outline">Próximamente</a>
+          </div>
+        </article>
+
+        <!-- Evento 3 -->
+        <article class="card">
+          <div class="card-banner">
+            <span class="card-tag">Evento Principal</span>
+            <h3 class="brand-font" style="font-size: 1.7rem;">COMIC CON<br><span style="color:#E60012;">PARAGUAY 2027</span></h3>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">16, 17 y 18 de Julio 2027 • Centro de Convenciones Mariscal</div>
+            <h3>Comic Con Paraguay 2027</h3>
+            <p>Tres días épicos con invitados internacionales, actores de doblaje, artistas de cómics, concurso de cosplay, gaming y lanzamientos exclusivos.</p>
+            <a href="https://www.ticketea.com.py" target="_blank" class="btn-primary">Entradas en Ticketea</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NOTICIAS -->
+    <section id="noticias">
+      <div class="section-header">
+        <h2>Noticias y Novedades</h2>
+        <span>Últimos anuncios de la productora</span>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-body">
+            <div class="card-meta">Anuncio Oficial • CCPY27</div>
+            <h3>Confirmadas las fechas de Comic Con Paraguay 2027</h3>
+            <p>La mayor convención de cultura pop del país regresa por tres días completos del 16 al 18 de julio en el Centro de Convenciones Mariscal.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-meta">Esports • Nueva División</div>
+            <h3>Nace Comic Con Gaming con producción propia</h3>
+            <p>FANANPY lanza su división oficial de esports y torneos competitivos con despliegue inaugural en COP Expo 2027.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-meta">Comunidad • Ferias</div>
+            <h3>Abierta la convocatoria de stands para Flash Feria Reyes</h3>
+            <p>Emprendedores, ilustradores y tiendas geek ya pueden asegurar su espacio para el primer encuentro del año en San Lorenzo.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DIVISIONES -->
+    <section id="divisiones">
+      <div class="section-header">
+        <h2>Nuestras Divisiones</h2>
+        <span>Soluciones 360° en entretenimiento</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="division-box">
+          <h3>Convenciones Pop</h3>
+          <p>Producción de festivales masivos como Comic Con Paraguay y Mizu Con con invitados internacionales.</p>
         </div>
-        <div class="card-body">
-          <div class="card-meta">2 y 3 de Enero 2027 • San Lorenzo Shopping</div>
-          <h3>Flash Feria: Edición Reyes</h3>
-          <p>Feria pop-up con tiendas coleccionables, emprendedores, cultura geek, cosplay y actividades especiales para celebrar Reyes en familia.</p>
-          <a href="#contacto" class="btn-outline">Reservar Stand / Info</a>
+        <div class="division-box">
+          <h3>Comic Con Gaming</h3>
+          <p>Organización de ligas de esports, escenarios competitivos, casters y experiencias gamer.</p>
         </div>
-      </article>
-
-      <!-- Evento 2 -->
-      <article class="card">
-        <div class="card-banner">
-          <span class="card-tag">Esports & Gaming</span>
-          <h3 class="brand-font" style="font-size: 1.7rem;">COMIC CON<br><span style="color:#E60012;">GAMING • COP EXPO</span></h3>
+        <div class="division-box">
+          <h3>Activaciones de Marca</h3>
+          <p>Stands interactivos, avant-premières de cine y campañas experienciales para marcas líderes.</p>
         </div>
-        <div class="card-body">
-          <div class="card-meta">7 al 10 de Abril 2027 • Comité Olímpico Paraguayo</div>
-          <h3>Comic Con Gaming en COP Expo</h3>
-          <p>Arena competitiva de videojuegos, torneos de Valorant, League of Legends, Mobile Legends, Clash Royale, Free Fire y zona free-play.</p>
-          <a href="#contacto" class="btn-outline">Próximamente</a>
+        <div class="division-box">
+          <h3>Ferias Temáticas</h3>
+          <p>Circuitos comerciales en shoppings y espacios públicos que impulsan al ecosistema emprendedor.</p>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <!-- Evento 3 -->
-      <article class="card">
-        <div class="card-banner">
-          <span class="card-tag">Evento Principal</span>
-          <h3 class="brand-font" style="font-size: 1.7rem;">COMIC CON<br><span style="color:#E60012;">PARAGUAY 2027</span></h3>
+    <!-- GALERÍA CON FOTOS ALOJADAS EN GOOGLE DRIVE -->
+    <section id="galeria">
+      <div class="section-header">
+        <h2>Galería de Eventos</h2>
+        <span>Hacé clic en cualquier foto para ampliar</span>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1vP-0umaC7RRFXltgwJDVCiWXL6-k-Ngx&sz=w1200" alt="Evento FANANPY 1">
+          <span class="gallery-caption">Producción & Escenario</span>
         </div>
-        <div class="card-body">
-          <div class="card-meta">16, 17 y 18 de Julio 2027 • Centro de Convenciones Mariscal</div>
-          <h3>Comic Con Paraguay 2027</h3>
-          <p>Tres días épicos con invitados internacionales, actores de doblaje, artistas de cómics, concurso de cosplay, gaming y lanzamientos exclusivos.</p>
-          <a href="https://www.ticketea.com.py" target="_blank" class="btn-primary">Entradas en Ticketea</a>
+
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1XyjssI8IAcdl3JlUhKBDNnVisIMaBI-r&sz=w1200" alt="Evento FANANPY 2">
+          <span class="gallery-caption">Comunidad & Cultura Pop</span>
         </div>
-      </article>
-    </div>
-  </section>
 
-  <!-- NOTICIAS -->
-  <section id="noticias">
-    <div class="section-header">
-      <h2>Noticias y Novedades</h2>
-      <span>Últimos anuncios de la productora</span>
-    </div>
-
-    <div class="grid-3">
-      <article class="card">
-        <div class="card-body">
-          <div class="card-meta">Anuncio Oficial • CCPY27</div>
-          <h3>Confirmadas las fechas de Comic Con Paraguay 2027</h3>
-          <p>La mayor convención de cultura pop del país regresa por tres días completos del 16 al 18 de julio en el Centro de Convenciones Mariscal.</p>
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1IjdvbBdBeZhcV7ExOQBDoT7yW0NM1DKK&sz=w1200" alt="Evento FANANPY 3">
+          <span class="gallery-caption">Experiencia en Vivo</span>
         </div>
-      </article>
 
-      <article class="card">
-        <div class="card-body">
-          <div class="card-meta">Esports • Nueva División</div>
-          <h3>Nace Comic Con Gaming con producción propia</h3>
-          <p>FANANPY lanza su división oficial de esports y torneos competitivos con despliegue inaugural en COP Expo 2027.</p>
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1Vx7oqx3xB_KAMIMtDiUJAkOrkVF-97ao&sz=w1200" alt="Evento FANANPY 4">
+          <span class="gallery-caption">Cosplay & Invitados</span>
         </div>
-      </article>
 
-      <article class="card">
-        <div class="card-body">
-          <div class="card-meta">Comunidad • Ferias</div>
-          <h3>Abierta la convocatoria de stands para Flash Feria Reyes</h3>
-          <p>Emprendedores, ilustradores y tiendas geek ya pueden asegurar su espacio para el primer encuentro del año en San Lorenzo.</p>
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1dZ_yRUkJn0QlAkAo5GPBrjf2FKlZjhFA&sz=w1200" alt="Evento FANANPY 5">
+          <span class="gallery-caption">Activaciones & Stands</span>
         </div>
-      </article>
-    </div>
-  </section>
 
-  <!-- DIVISIONES -->
-  <section id="divisiones">
-    <div class="section-header">
-      <h2>Nuestras Divisiones</h2>
-      <span>Soluciones 360° en entretenimiento</span>
-    </div>
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1Y92AHlh9lV85MmyR4aeuNnUCHA0OqxCP&sz=w1200" alt="Evento FANANPY 6">
+          <span class="gallery-caption">Arena Gaming & Esports</span>
+        </div>
 
-    <div class="grid-4">
-      <div class="division-box">
-        <h3>Convenciones Pop</h3>
-        <p>Producción de festivales masivos como Comic Con Paraguay y Mizu Con con invitados internacionales.</p>
-      </div>
-      <div class="division-box">
-        <h3>Comic Con Gaming</h3>
-        <p>Organización de ligas de esports, escenarios competitivos, casters y experiencias gamer.</p>
-      </div>
-      <div class="division-box">
-        <h3>Activaciones de Marca</h3>
-        <p>Stands interactivos, avant-premières de cine y campañas experienciales para marcas líderes.</p>
-      </div>
-      <div class="division-box">
-        <h3>Ferias Temáticas</h3>
-        <p>Circuitos comerciales en shoppings y espacios públicos que impulsan al ecosistema emprendedor.</p>
-      </div>
-    </div>
-  </section>
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1bROYUEvzt0Y3-jWEvWDTczPeFWfogsM4&sz=w1200" alt="Evento FANANPY 7">
+          <span class="gallery-caption">Público FANANPY</span>
+        </div>
 
-  <!-- GALERÍA CON FOTOS ALOJADAS EN GOOGLE DRIVE -->
-  <section id="galeria">
-    <div class="section-header">
-      <h2>Galería de Eventos</h2>
-      <span>Hacé clic en cualquier foto para ampliar</span>
-    </div>
-
-    <div class="gallery-grid">
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=1gd7hL-3sjlc7hLUF7-6Klxq3_4C-RGzG&sz=w1200" alt="Evento FANANPY 1">
-        <span class="gallery-caption">Producción & Escenario</span>
+        <div class="gallery-item" onclick="abrirFoto(this)">
+          <img src="https://drive.google.com/thumbnail?id=1i3SA0e9HMP079tSEbTohSvDoI0PGcLT9&sz=w1200" alt="Evento FANANPY 8">
+          <span class="gallery-caption">Momentos Destacados</span>
+        </div>
       </div>
 
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=1XyjssI8IAcdl3JlUhKBDNnVisIMaBI-r&sz=w1200" alt="Evento FANANPY 2">
-        <span class="gallery-caption">Comunidad & Cultura Pop</span>
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="https://drive.google.com/drive/folders/1VQgvmFo1SSh2a-mWCpN5rHc_8WNh2qBq?usp=sharing" target="_blank" class="btn-outline">Ver álbum completo en Google Drive</a>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto">
+      <div class="section-header">
+        <h2>Contacto & Alianzas</h2>
+        <span>Escribinos para sponsors, stands, prensa o consultas</span>
       </div>
 
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=111me0iG5SE47mPT9G0x8u2WwEPzlvITW&sz=w1200" alt="Evento FANANPY 3">
-        <span class="gallery-caption">Experiencia en Vivo</span>
-      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>¿Querés ser parte de nuestros próximos eventos?</h3>
+          <p>Completá el formulario y nuestro equipo de producción se pondrá en contacto con vos a la brevedad para brindarte propuestas comerciales, disponibilidad de stands o acreditaciones de prensa.</p>
 
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=1e48lQVB77K4eeob9REwd4CoQ9IdmRDZq&sz=w1200" alt="Evento FANANPY 4">
-        <span class="gallery-caption">Cosplay & Invitados</span>
-      </div>
+          <div class="contact-detail">
+            <strong>Correo Comercial</strong>
+            produccion@fananpy.com
+          </div>
+          <div class="contact-detail">
+            <strong>Ubicación</strong>
+            Asunción & San Lorenzo, Paraguay
+          </div>
+          <div class="contact-detail">
+            <strong>Próximas Sedes 2027</strong>
+            San Lorenzo Shopping • Comité Olímpico Paraguayo • Centro de Convenciones Mariscal
+          </div>
+        </div>
 
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=1dZ_yRUkJn0QlAkAo5GPBrjf2FKlZjhFA&sz=w1200" alt="Evento FANANPY 5">
-        <span class="gallery-caption">Activaciones & Stands</span>
-      </div>
+        <form class="contact-form" action="https://formsubmit.co/produccion@fananpy.com" method="POST">
+          <!-- Configuración de FormSubmit (no requiere backend) -->
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde web FANANPY">
+          <input type="hidden" name="_captcha" value="false">
 
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=1Y92AHlh9lV85MmyR4aeuNnUCHA0OqxCP&sz=w1200" alt="Evento FANANPY 6">
-        <span class="gallery-caption">Arena Gaming & Esports</span>
-      </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre o Marca</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Tu nombre o empresa" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo Electrónico</label>
+              <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" required>
+            </div>
+          </div>
 
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=1bROYUEvzt0Y3-jWEvWDTczPeFWfogsM4&sz=w1200" alt="Evento FANANPY 7">
-        <span class="gallery-caption">Público FANANPY</span>
-      </div>
+          <div class="form-group">
+            <label for="motivo">Motivo de Consulta</label>
+            <select id="motivo" name="motivo" required>
+              <option value="Sponsorship / Auspicio">Sponsorship / Auspicio de Marca</option>
+              <option value="Reserva de Stand">Reserva de Stand (Ferias / Convenciones)</option>
+              <option value="Prensa / Acreditaciones">Prensa / Acreditaciones</option>
+              <option value="Gaming / Esports">Comic Con Gaming / Torneos</option>
+              <option value="Consulta General">Consulta General</option>
+            </select>
+          </div>
 
-      <div class="gallery-item" onclick="abrirFoto(this)">
-        <img src="https://drive.google.com/thumbnail?id=1i3SA0e9HMP079tSEbTohSvDoI0PGcLT9&sz=w1200" alt="Evento FANANPY 8">
-        <span class="gallery-caption">Momentos Destacados</span>
-      </div>
-    </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Contanos en qué evento estás interesado o qué propuesta tenés..." required></textarea>
+          </div>
 
+          <div>
+            <button type="submit" class="btn-primary">Enviar Mensaje</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div> <!-- FIN PARALLAX WRAPPER -->
 
   <!-- VISOR EMERGENTE (LIGHTBOX) -->
   <div id="visor-modal" onclick="cerrarFoto()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:2000; align-items:center; justify-content:center; padding:1.5rem; cursor:zoom-out;">
@@ -763,7 +952,7 @@
   </div>
 
   <!-- FOOTER -->
-  <footer id="contacto">
+  <footer>
     <div class="footer-content">
       <div>
         <a href="#" class="logo">
@@ -786,7 +975,7 @@
         <ul style="list-style: none; color: var(--gray-muted); font-size: 0.92rem; line-height: 2;">
           <li>• Comic Con Paraguay 2027</li>
           <li>• Comic Con Gaming</li>
-          <li>• Hanami Fest Paraguay</li>
+          <li>• Mizu Con Paraguay</li>
           <li>• Flash Feria</li>
         </ul>
       </div>
