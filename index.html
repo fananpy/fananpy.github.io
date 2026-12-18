@@ -271,17 +271,26 @@
       text-shadow: none;
     }
 
-    /* CONTENEDOR CON EFECTO PARALLAX — IMAGEN paraguay-comic.webp */
-    .parallax-wrapper {
+    /* BANDAS ALTERNADAS: NEGRO SÓLIDO vs. PARALLAX SUTIL */
+    .band-dark {
+      width: 100%;
+      background-color: var(--bg-dark);
       position: relative;
+    }
+
+    .band-parallax {
+      width: 100%;
       background-color: #0b0b0e;
+      /* Opacidad mucho más sutil (0.88 / 0.85) para que la imagen se insinúe sin recargar */
       background-image:
-        linear-gradient(180deg, rgba(10, 10, 12, 0.78) 0%, rgba(10, 10, 12, 0.70) 50%, rgba(10, 10, 12, 0.84) 100%),
+        linear-gradient(180deg, rgba(10, 10, 12, 0.88) 0%, rgba(10, 10, 12, 0.82) 50%, rgba(10, 10, 12, 0.90) 100%),
         url('paraguay-comic.webp');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       background-attachment: fixed;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     /* SECTIONS GENERAL */
@@ -633,7 +642,7 @@
       .logo img {
         height: 38px;
       }
-      .parallax-wrapper {
+      .band-parallax {
         background-attachment: scroll;
       }
     }
@@ -707,10 +716,8 @@
     </div>
   </div>
 
-  <!-- TODO EL CONTENIDO INFERIOR CON FONDO PARALLAX paraguay-comic.webp -->
-  <div class="parallax-wrapper">
-
-    <!-- PRÓXIMOS EVENTOS -->
+  <!-- PRÓXIMOS EVENTOS (FONDO NEGRO SÓLIDO) -->
+  <div class="band-dark">
     <section id="eventos">
       <div class="section-header">
         <h2>Próximos Eventos</h2>
@@ -761,8 +768,10 @@
         </article>
       </div>
     </section>
+  </div>
 
-    <!-- NOTICIAS -->
+  <!-- NOTICIAS (CON PARALLAX SUTIL paraguay-comic.webp) -->
+  <div class="band-parallax">
     <section id="noticias">
       <div class="section-header">
         <h2>Noticias y Novedades</h2>
@@ -795,8 +804,10 @@
         </article>
       </div>
     </section>
+  </div>
 
-    <!-- DIVISIONES -->
+  <!-- DIVISIONES (FONDO NEGRO SÓLIDO) -->
+  <div class="band-dark">
     <section id="divisiones">
       <div class="section-header">
         <h2>Nuestras Divisiones</h2>
@@ -822,8 +833,10 @@
         </div>
       </div>
     </section>
+  </div>
 
-    <!-- GALERÍA CON FOTOS ALOJADAS EN GOOGLE DRIVE -->
+  <!-- GALERÍA (CON PARALLAX SUTIL paraguay-comic.webp) -->
+  <div class="band-parallax">
     <section id="galeria">
       <div class="section-header">
         <h2>Galería de Eventos</h2>
@@ -876,8 +889,10 @@
         <a href="https://drive.google.com/drive/folders/1VQgvmFo1SSh2a-mWCpN5rHc_8WNh2qBq?usp=sharing" target="_blank" class="btn-outline">Ver álbum completo en Google Drive</a>
       </div>
     </section>
+  </div>
 
-    <!-- FORMULARIO DE CONTACTO -->
+  <!-- FORMULARIO DE CONTACTO (FONDO NEGRO SÓLIDO) -->
+  <div class="band-dark">
     <section id="contacto">
       <div class="section-header">
         <h2>Contacto & Alianzas</h2>
@@ -940,8 +955,7 @@
         </form>
       </div>
     </section>
-
-  </div> <!-- FIN PARALLAX WRAPPER -->
+  </div>
 
   <!-- VISOR EMERGENTE (LIGHTBOX) -->
   <div id="visor-modal" onclick="cerrarFoto()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:2000; align-items:center; justify-content:center; padding:1.5rem; cursor:zoom-out;">
