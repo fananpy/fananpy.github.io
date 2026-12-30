@@ -83,7 +83,7 @@
 
     .nav-links {
       display: flex;
-      gap: 1.8rem;
+      gap: 1.6rem;
       align-items: center;
       list-style: none;
     }
@@ -134,6 +134,7 @@
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
       display: inline-block;
+      text-align: center;
     }
 
     .btn-outline:hover {
@@ -281,7 +282,6 @@
     .band-parallax {
       width: 100%;
       background-color: #0b0b0e;
-      /* Opacidad mucho más sutil (0.88 / 0.85) para que la imagen se insinúe sin recargar */
       background-image:
         linear-gradient(180deg, rgba(10, 10, 12, 0.88) 0%, rgba(10, 10, 12, 0.82) 50%, rgba(10, 10, 12, 0.90) 100%),
         url('paraguay-comic.webp');
@@ -661,6 +661,7 @@
         <li><a href="#noticias">Noticias</a></li>
         <li><a href="#divisiones">Divisiones</a></li>
         <li><a href="#galeria">Galería</a></li>
+        <li><a href="kpop.html">Inscripciones K-POP</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
       <a href="#contacto" class="btn-primary">Contacto</a>
@@ -676,7 +677,7 @@
         <p>Producción integral de convenciones internacionales, arenas de esports, festivales de anime, ferias temáticas y experiencias de marca en Paraguay.</p>
         <div class="hero-buttons">
           <a href="#eventos" class="btn-primary">Ver Próximos Eventos</a>
-          <a href="#contacto" class="btn-outline">Alianzas y Sponsors</a>
+          <a href="kpop.html" class="btn-outline">Inscripciones K-POP</a>
         </div>
       </div>
 
@@ -707,12 +708,12 @@
       <div class="ticker-item"><span class="ticker-dot">✦</span> FLASH FERIA: EDICIÓN REYES • 2 Y 3 DE ENERO 2027</div>
       <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON GAMING • COP EXPO ABRIL 2027</div>
       <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON PARAGUAY 2027 • 16, 17 Y 18 DE JULIO</div>
-      <div class="ticker-item"><span class="ticker-dot">✦</span> PRODUCCIÓN DE EVENTOS • CULTURA POP & ESPORTS</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> INSCRIPCIONES K-POP ABIERTAS • FANANPY</div>
       <!-- Repetición para bucle infinito continuo -->
       <div class="ticker-item"><span class="ticker-dot">✦</span> FLASH FERIA: EDICIÓN REYES • 2 Y 3 DE ENERO 2027</div>
       <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON GAMING • COP EXPO ABRIL 2027</div>
       <div class="ticker-item"><span class="ticker-dot">✦</span> COMIC CON PARAGUAY 2027 • 16, 17 Y 18 DE JULIO</div>
-      <div class="ticker-item"><span class="ticker-dot">✦</span> PRODUCCIÓN DE EVENTOS • CULTURA POP & ESPORTS</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> INSCRIPCIONES K-POP ABIERTAS • FANANPY</div>
     </div>
   </div>
 
@@ -763,7 +764,7 @@
             <div class="card-meta">16, 17 y 18 de Julio 2027 • A confirmar</div>
             <h3>Comic Con Paraguay 2027</h3>
             <p>Tres días épicos con invitados internacionales, actores de doblaje, artistas de cómics, concurso de cosplay, gaming y lanzamientos exclusivos.</p>
-            <a href="https://www.ticketea.com.py" target="_blank" class="btn-primary">Entradas en Ticketea</a>
+            <span class="btn-outline" style="cursor: default; opacity: 0.85;">Entradas próximamente</span>
           </div>
         </article>
       </div>
@@ -783,7 +784,7 @@
           <div class="card-body">
             <div class="card-meta">Anuncio Oficial • CCPY27</div>
             <h3>Confirmadas las fechas de Comic Con Paraguay 2027</h3>
-            <p>La mayor convención de cultura pop del país regresa por tres días completos del 16 al 18 de julio.</p>
+            <p>La mayor convención de cultura pop del país regresa por tres días completos del 16 al 18 de julio. Sede y entradas a confirmar próximamente.</p>
           </div>
         </article>
 
@@ -797,9 +798,10 @@
 
         <article class="card">
           <div class="card-body">
-            <div class="card-meta">Comunidad • Ferias</div>
-            <h3>Abierta la convocatoria de stands para Flash Feria Reyes</h3>
-            <p>Emprendedores y tiendas geek ya pueden asegurar su espacio para el primer encuentro del año en San Lorenzo.</p>
+            <div class="card-meta">Comunidad • K-POP</div>
+            <h3>Abiertas las inscripciones para escenarios K-POP</h3>
+            <p>Solistas, dúos y grupos dance cover ya pueden registrarse online para participar en nuestros próximos eventos.</p>
+            <a href="kpop.html" class="btn-outline" style="margin-top: 0.5rem;">Inscribirse ahora</a>
           </div>
         </article>
       </div>
@@ -884,9 +886,6 @@
           <span class="gallery-caption">Momentos Destacados</span>
         </div>
       </div>
-
-      <div style="text-align: center; margin-top: 2rem;">
-      </div>
     </section>
   </div>
 
@@ -913,7 +912,7 @@
           </div>
           <div class="contact-detail">
             <strong>Próximas Sedes 2027</strong>
-            San Lorenzo Shopping • Comité Olímpico Paraguayo • Centro de Convenciones Mariscal
+            San Lorenzo Shopping • Comité Olímpico Paraguayo • Sede Comic Con 2027 a confirmar
           </div>
         </div>
 
@@ -973,10 +972,10 @@
           Contacto comercial, prensa y sponsors: <strong>fananpy@gmail.com</strong>
         </p>
         <div class="socials">
-          <a href="https://instagram.com" target="_blank">Instagram</a>
-          <a href="https://tiktok.com" target="_blank">TikTok</a>
-          <a href="https://youtube.com" target="_blank">YouTube</a>
-          <a href="https://facebook.com" target="_blank">Facebook</a>
+          <a href="https://instagram.com/fananpy" target="_blank">Instagram</a>
+          <a href="https://tiktok.com/@fananpy" target="_blank">TikTok</a>
+          <a href="https://youtube.com/@fananpy" target="_blank">YouTube</a>
+          <a href="https://facebook.com/fananpy" target="_blank">Facebook</a>
         </div>
       </div>
 
@@ -986,6 +985,7 @@
           <li>• Comic Con Paraguay 2027</li>
           <li>• Comic Con Gaming</li>
           <li>• Flash Feria</li>
+          <li>• <a href="kpop.html" style="color: #ff4d5a;">Inscripciones K-POP</a></li>
         </ul>
       </div>
     </div>
